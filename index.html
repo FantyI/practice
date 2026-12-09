@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Пейлайн — приём платежей для сайта и приложения</title>
+<meta name="description" content="Подключаем приём платежей за один день: карты, СБП, ссылки, подписки и чеки по 54-ФЗ.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="hd">
+  <a class="logo" href="#top" aria-label="Пейлайн, на главную"><i></i>Пейлайн</a>
+  <nav id="nav" aria-label="Основное"><a href="about.html">О компании</a><a href="solutions.html">Решения</a><a href="pricing.html">Тарифы</a><a href="api.html">Разработчикам</a><a href="contacts.html">Контакты</a></nav>
+  <a class="btn s" href="contacts.html#request">Подключить</a>
+  <button class="mb" id="mb" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav">≡</button>
+</header>
+<main id="top">
+<section class="hero"><div class="w">
+  <div class="hg">
+    <div>
+      <h1>Подключим приём платежей к вашему сайту за один день</h1>
+      <p class="lead">Карты, СБП, платёжные ссылки и подписки через одно подключение. Чеки по 54-ФЗ уходят клиентам сами, деньги приходят на ваш счёт в срок.</p>
+      <div class="cta"><a class="btn" href="contacts.html#request">Подключить приём платежей</a><a class="btn o" href="#calc">Рассчитать комиссию</a></div>
+    </div>
+    <div class="hv">
+      <figure class="visual"><img src="assets/hero.webp" alt="Владелец магазина смотрит на смартфон у стеллажа с заказами" fetchpriority="high" decoding="async"></figure><span class="photo-note" aria-hidden="true"><b>✓</b> Оплата получена</span>
+      <div class="live" aria-hidden="true"><header><span>Принято сегодня</span><span>демо</span></header><strong id="tot"></strong><ul id="feed"></ul></div>
+    </div>
+  </div>
+  <div class="st"><div><b>1–2 с</b><span>подтверждение платежа</span></div><div><b>99,9%</b><span>доступность сервиса</span></div><div><b>1 день</b><span>от заявки до первого платежа</span></div><div><b>24/7</b><span>поддержка в чате</span></div></div>
+  <p class="sm" style="margin-top:12px">Цифры приведены для примера.</p>
+</div></section>
+
+<section style="border-block:1px solid var(--line)"><div class="w" style="padding-block:40px">
+  <p class="sm" style="margin-bottom:16px">Примеры брендов: магазины, школы и сервисы</p>
+  <div class="lg"><div class="brand-sample"><img src="assets/brand-1.webp" alt="" loading="lazy" decoding="async">Линия</div><div class="brand-sample"><img src="assets/brand-2.webp" alt="" loading="lazy" decoding="async">Параграф</div><div class="brand-sample"><img src="assets/brand-3.webp" alt="" loading="lazy" decoding="async">Глина</div><div class="brand-sample"><img src="assets/brand-4.webp" alt="" loading="lazy" decoding="async">Росток</div><div class="brand-sample"><img src="assets/brand-5.webp" alt="" loading="lazy" decoding="async">Арка</div></div>
+</div></section>
+
+<section id="about"><div class="w ab">
+  <div><h2>Платежи, в которых не нужно разбираться</h2>
+    <p class="lead" style="margin-top:24px">Пейлайн помогает бизнесу принимать деньги онлайн без долгих согласований и собственных разработчиков.</p>
+    <p>Мы берём на себя договоры с банками, подключение способов оплаты, фискализацию и защиту от мошенничества. Вам остаётся продавать.</p>
+    <p>Работаем с интернет-магазинами, онлайн-школами, сервисами подписок и маркетплейсами.</p><p><a class="text-link" href="about.html">Подробнее о компании</a></p></div>
+  <figure class="visual"><img src="assets/team.webp" alt="Команда обсуждает графики платежей у монитора" loading="lazy" decoding="async"></figure>
+</div></section>
+
+<section id="solutions" class="sol"><div class="w">
+  <h2 style="max-width:14em">Всё, чем покупатели хотят платить</h2>
+  <div class="tabs"><div class="tl" role="tablist" aria-label="Решения" id="tl"></div><div id="tp" role="tabpanel"></div></div>
+</div></section>
+
+<section id="steps"><div class="w">
+  <h2>Как подключиться</h2>
+  <div class="sg">
+    <ol class="stp">
+      <li><div><b>Оставьте заявку</b><span>Расскажите о бизнесе и сайте, это занимает пять минут.</span></div></li>
+      <li><div><b>Подпишите договор онлайн</b><span>Документы проверим за один рабочий день.</span></div></li>
+      <li><div><b>Подключите оплату</b><span>Плагин для вашей CMS или API. Поможем с настройкой.</span></div></li>
+      <li><div><b>Примите первый платёж</b><span>Тестовый платёж и запуск. Деньги идут на ваш расчётный счёт.</span></div></li>
+    </ol>
+    <figure class="visual"><img src="assets/dashboard.webp" alt="Демонстрационный кабинет с графиком и списком платежей" loading="lazy" decoding="async"></figure>
+  </div>
+</div></section>
+
+<section id="dev" class="dv"><div class="w dg">
+  <div><h2>Платёж в одном запросе</h2><p class="lead">Понятная документация, тестовый режим и уведомления о статусах. Первая интеграция занимает несколько часов, а не недель.</p><div class="cta"><a class="btn y" href="contacts.html#request">Получить доступ к API</a><a class="btn o" href="api.html">Документация API</a></div></div>
+  <pre aria-label="Пример запроса к API"><s>// создать платёж</s>
+<em>POST</em> /v1/payments
+{
+  "amount": <u>349000</u>,
+  "currency": <u>"RUB"</u>,
+  "order_id": <u>"4821"</u>,
+  "return_url": <u>"https://shop.example/ok"</u>
+}
+
+<s>// ответ</s>
+{ "status": <u>"pending"</u>,
+  "pay_url": <u>"https://pay.example/p/8f2k"</u> }</pre>
+</div></section>
+
+<section id="calc"><div class="w">
+  <h2 style="max-width:14em">Посчитайте, сколько стоит приём платежей</h2>
+  <div class="cg">
+    <div>
+      <label for="t">Оборот в месяц <span id="tv"></span></label><input id="t" type="range" min="50000" max="10000000" step="50000" value="1000000">
+      <label for="s">Доля оплат через СБП <span id="sv"></span></label><input id="s" type="range" min="0" max="100" step="5" value="30">
+      <p class="sm">Расчёт по тарифу «Старт»: карты 2,4%, СБП 0,7%. Другие ставки указаны на странице тарифов.</p>
+    </div>
+    <div class="out" aria-live="polite"><div class="r"><span>Вам на счёт</span></div><div class="big" id="net"></div><div class="r"><span>Комиссия в месяц</span><b id="fee"></b></div><div class="r"><span>Средняя ставка</span><b id="rt"></b></div><a class="btn" style="margin-top:16px" href="pricing.html">Посмотреть тарифы</a></div>
+  </div>
+</div></section>
+
+<section style="background:var(--w)"><div class="w">
+  <h2 style="max-width:14em">Как бизнес может принимать платежи</h2><p class="sm" style="margin-top:16px">Демонстрационные сценарии. Цифры приведены для примера.</p>
+  <div class="cs">
+    <article><figure class="visual"><img src="assets/clothing.webp" alt="Сотрудник магазина одежды упаковывает заказ" loading="lazy" decoding="async"></figure><b>+14%</b><h3>Интернет-магазин одежды</h3><p>Больше завершённых оплат после добавления СБП и сохранённых карт.</p></article>
+    <article><figure class="visual"><img src="assets/school.webp" alt="Преподаватель ведёт онлайн-урок математики" loading="lazy" decoding="async"></figure><b>5 мин</b><h3>Онлайн-школа</h3><p>Столько занимает продление подписки: автосписание без участия родителей.</p></article>
+    <article><figure class="visual"><img src="assets/ceramics.webp" alt="Гончар в мастерской с готовыми изделиями" loading="lazy" decoding="async"></figure><b>0 ₽</b><h3>Продажи без сайта</h3><p>Только платёжные ссылки в мессенджере, без разработки и сайта.</p></article>
+  </div>
+</div></section>
+
+<section class="sf"><div class="w sfg">
+  <div><h2>Безопасность без компромиссов</h2>
+    <div class="sfl"><div><b>Защита данных карт</b>Данные не попадают на ваш сервер, платёж идёт по сертифицированному каналу.</div><div><b>3-D Secure 2</b>Подтверждение платежа банком снижает риск мошенничества.</div><div><b>Антифрод</b>Подозрительные операции блокируются автоматически.</div><div><b>Договор и отчётность</b>Все платежи видны в личном кабинете с выгрузкой для бухгалтера.</div></div></div>
+  <figure class="visual"><img src="assets/security.webp" alt="Щит с замком, банковская карта и галочка" loading="lazy" decoding="async"></figure>
+</div></section>
+
+<section id="faq"><div class="w">
+  <h2>Вопросы, которые задают чаще всего</h2>
+  <div class="faq">
+    <details><summary>Сколько времени занимает подключение?</summary><p>Обычно от заявки до первого платежа проходит один-два рабочих дня, если у вас уже есть готовый сайт.</p></details>
+    <details><summary>Нужен ли мне собственный разработчик?</summary><p>Нет. Для популярных CMS есть готовые плагины, а для простых продаж достаточно платёжных ссылок.</p></details>
+    <details><summary>Когда деньги приходят на счёт?</summary><p>Как правило, на следующий рабочий день. Точные сроки указываются в договоре.</p></details>
+    <details><summary>Что с чеками по 54-ФЗ?</summary><p>Чек формируется автоматически и отправляется покупателю на e-mail или в мессенджер.</p></details>
+    <details><summary>Можно ли сначала попробовать?</summary><p>Да, есть тестовый режим: проверьте оплату на своём сайте, прежде чем принимать реальные деньги.</p></details>
+  </div>
+</div></section>
+
+<section id="contact" class="ct"><div class="w cg2">
+  <div><h2>Попробуйте оставить заявку</h2><p class="lead">Посмотрите, какие данные понадобятся для подключения. Для проверки формы можно использовать пример контакта.</p>
+    <figure style="margin:0"><span class="visual"><img src="assets/map.webp" alt="Схематичная карта города с синей меткой" loading="lazy" decoding="async"></span><figcaption>Иллюстрация карты</figcaption></figure></div>
+  <form class="f" id="f" novalidate>
+    <label>Как к вам обращаться<input type="text" id="n" autocomplete="name"></label>
+    <label>Телефон или e-mail<input type="text" id="c" autocomplete="email"></label>
+    <label>Что вы продаёте<select id="k"><option>Товары в интернет-магазине</option><option>Онлайн-курсы и услуги</option><option>Подписки и сервисы</option><option>Другое</option></select></label>
+    <label class="ck"><input type="checkbox" id="ok"><span>Я ознакомился с <a href="privacy.html">политикой конфиденциальности</a></span></label>
+    <div class="er" id="er" role="alert"></div>
+    <button class="btn" type="submit">Проверить заявку</button><p class="form-note sm">Деморежим. Введённые данные остаются в браузере до сброса формы.</p>
+  </form>
+  <div class="result" id="done" hidden tabindex="-1"><h3>Форма заполнена</h3><p>Демонстрационная проверка завершена. Введённые данные очищены.</p><button class="btn o" id="again" type="button">Заполнить ещё раз</button></div>
+</div></section>
+</main>
+<footer class="ft"><nav aria-label="Разделы сайта"><a href="about.html">О компании</a><a href="solutions.html">Решения</a><a href="pricing.html">Тарифы</a><a href="api.html">Разработчикам</a><a href="contacts.html">Контакты</a></nav><nav aria-label="Документы"><a href="privacy.html">Политика конфиденциальности</a><a href="offer.html">Договор-оферта</a><a href="details.html">Реквизиты</a></nav><p>© Пейлайн. Учебный проект. Компания, условия и данные вымышлены.</p></footer>
+<script src="assets/home.js" defer></script><script src="assets/form.js" defer></script>
+</body>
+</html>

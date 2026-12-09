@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Документация API — Пейлайн</title>
+<meta name="description" content="Документация API учебного проекта Пейлайн.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="hd">
+  <a class="logo" href="index.html#top" aria-label="Пейлайн, на главную"><i></i>Пейлайн</a>
+  <nav id="nav" aria-label="Основное"><a href="about.html">О компании</a><a href="solutions.html">Решения</a><a href="pricing.html">Тарифы</a><a href="api.html" aria-current="page">Разработчикам</a><a href="contacts.html">Контакты</a></nav>
+  <a class="btn s" href="contacts.html#request">Подключить</a>
+  <button class="mb" id="mb" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav">≡</button>
+</header>
+<main class="w page-wrap"><a class="back" href="index.html">← На главную</a><div class="page-head"><p class="eyebrow">Разработчикам</p><h1>Документация API</h1><p class="lead">Учебный сценарий интеграции. Создайте платёж на сервере, откройте форму оплаты и получите итоговый статус через вебхук.</p><div class="page-links"><a href="#quick-start">Быстрый старт</a><a href="#create">Создание платежа</a><a href="#webhook">Вебхуки</a><a href="#scenarios">Проверка интеграции</a></div></div>
+<section class="two quick-start" id="quick-start"><div><h2>Быстрый старт</h2><ol class="stp"><li><div><b>Получите ключи</b><span>В рабочем сервисе ключи выдаются после подключения. В примерах ниже используются условные значения.</span></div></li><li><div><b>Создайте платёж</b><span>Отправьте запрос и перенаправьте клиента на страницу оплаты.</span></div></li><li><div><b>Примите уведомление</b><span>Настройте вебхук, чтобы получать обновления статуса платежа.</span></div></li></ol></div>
+<div class="api-mock" aria-label="Пример интерфейса документации API">
+ <div class="mock-bar"><strong>Пейлайн <span>API</span></strong><span>Тестовая среда</span></div>
+ <div class="mock-grid"><div class="mock-sidebar">Начало работы<br><b>Платежи</b><br>Вебхуки<br>Возвраты</div>
+ <div class="mock-content"><strong>Создание платежа</strong><pre><code>POST /v1/payments
+{
+  "amount": 349000,
+  "currency": "RUB"
+}</code></pre></div></div>
+</div></section><div class="prose">
+<section id="create"><h2>1. Создайте платёж</h2><p>Отправьте запрос с сервера. Сумма передаётся в копейках. Заголовок <code>Idempotency-Key</code> должен быть одинаковым при повторной отправке одной и той же операции.</p>
+<pre tabindex="0"><code>POST /v1/payments
+Authorization: Bearer &lt;test_key&gt;
+Idempotency-Key: order-4821-attempt-1
+Content-Type: application/json
+
+{
+  "amount": 349000,
+  "currency": "RUB",
+  "order_id": "4821",
+  "return_url": "https://shop.example/ok"
+}</code></pre>
+<p>Сохраните <code>id</code> платежа рядом с заказом. Перенаправьте покупателя по адресу из <code>pay_url</code>.</p>
+<pre tabindex="0"><code>{
+  "id": "pay_8f2k",
+  "status": "pending",
+  "pay_url": "https://pay.example/p/8f2k"
+}</code></pre></section>
+<section id="webhook"><h2>2. Подтвердите оплату</h2><p>После перехода по <code>return_url</code> покажите покупателю текущий статус заказа. На сервере проверяйте подпись вебхука, сопоставляйте идентификатор платежа, заказ, сумму и валюту, а затем обновляйте заказ.</p>
+<pre tabindex="0"><code>{
+  "id": "evt_31qz",
+  "type": "payment.succeeded",
+  "data": {
+    "id": "pay_8f2k",
+    "order_id": "4821",
+    "amount": 349000,
+    "currency": "RUB"
+  }
+}</code></pre>
+<p>Храните идентификатор обработанного события, чтобы повторное уведомление не привело к повторной выдаче товара.</p></section>
+<section id="scenarios"><h2>3. Проверьте сценарии</h2><ul><li>Платёж проходит, заказ отмечается оплаченным один раз.</li><li>При отказе или отмене покупатель может начать новую попытку.</li><li>Повтор запроса с прежним ключом идемпотентности возвращает прежний платёж.</li><li>Вебхук со сбойной подписью отклоняется. Повтор валидного события безопасен.</li></ul></section>
+</div>
+<section class="integration-list"><h2>Готовые плагины и другие варианты подключения</h2><p class="sm">Примеры интеграций для разных типов платформ.</p><div class="g4"><article class="doc-card"><b class="integration-mark">CMS</b><h3>Платформа магазина</h3><p>Оплата в корзине и обновление статуса заказа.</p></article><article class="doc-card"><b class="integration-mark">WEB</b><h3>Конструктор сайтов</h3><p>Оплата через кнопку или платёжную ссылку.</p></article><article class="doc-card"><b class="integration-mark">CRM</b><h3>CRM</h3><p>Уведомления о платеже в карточке сделки.</p></article><article class="doc-card"><b class="integration-mark">API</b><h3>Свой сайт</h3><p>Создание платежей на сервере и приём вебхуков.</p></article></div></section><div class="page-cta"><div><h2>Выберите способ оплаты</h2><p>Сравните карты, СБП, подписки и платёжные ссылки.</p></div><a class="btn" href="solutions.html">Посмотреть решения</a></div>
+</main>
+<footer class="ft"><nav aria-label="Разделы сайта"><a href="about.html">О компании</a><a href="solutions.html">Решения</a><a href="pricing.html">Тарифы</a><a href="api.html" aria-current="page">Разработчикам</a><a href="contacts.html">Контакты</a></nav><nav aria-label="Документы"><a href="privacy.html">Политика конфиденциальности</a><a href="offer.html">Договор-оферта</a><a href="details.html">Реквизиты</a></nav><p>© Пейлайн. Учебный проект. Компания, условия и данные вымышлены.</p></footer>
+<script src="assets/menu.js" defer></script>
+</body>
+</html>
